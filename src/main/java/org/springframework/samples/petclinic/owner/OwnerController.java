@@ -143,7 +143,7 @@ class OwnerController {
 		int pageSize = 5;
 		int validatedPage = Math.max(page, 1);
 		Pageable pageable = PageRequest.of(validatedPage - 1, pageSize);
-		return owners.findByLastNameStartingWith(lastname, pageable);
+		return owners.findByLastNameStartingWithIgnoreCase(lastname, pageable);
 	}
 
 	@GetMapping("/owners/{ownerId}/edit")
